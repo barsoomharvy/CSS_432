@@ -1,3 +1,5 @@
+#include <cstdint>
+#include <sys/types.h>
 #include <string>
 #include <iomanip>
 #include <iostream>
