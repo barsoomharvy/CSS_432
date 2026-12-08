@@ -5,7 +5,7 @@ using namespace std;
 
 const int PORT = 5666;       // my UDP port (with student ID)
 const int MAX = 20000;        // times of message transfer
-const int windowSize = 30;       // maximum window size
+const int MAX_WINDOW = 30;       // maximum window size
 const bool check = true;    //use check mode for more information during run
 const int TIMEOUT = 1500;     //Timeout specified us
 
@@ -85,7 +85,7 @@ int main( int argc, char *argv[] )
             cout << "retransmissions = " << retransmissions << endl;
             break;
         case 3:
-            for (int windowSize = 1; windowSize <= windowSize; windowSize++ )
+            for (int windowSize = 1; windowSize <= MAX_WINDOW; windowSize++ )
             {
 	        timer.Start( );
 	        retransmissions = ClientSlidingWindow(sock, MAX, message, windowSize);
@@ -129,7 +129,7 @@ int main( int argc, char *argv[] )
                 ServerReliable(sock, MAX, message);
                 break;
             case 3:
-                for (int windowSize = 1; windowSize <= windowSize; windowSize++)
+                for (int windowSize = 1; windowSize <= MAX_WINDOW; windowSize++)
                 {
 	            ServerEarlyRetrans( sock, MAX, message, windowSize );
                 }
